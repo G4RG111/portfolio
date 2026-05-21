@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --deep: #120A20;
+  --parchment: #EDE0F5;
+  --blush: #C9A0BB;
+  --ghost: rgba(205,175,220,0.08);
+  --dark: #07060a;
+  --yellow: #F6E27F;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--deep);
+  color: var(--parchment);
+  font-family: var(--font-garamond), Georgia, serif;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Diary typography utilities ── */
+.diary-title {
+  font-family: var(--font-cormorant), serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.0;
+  color: var(--parchment);
+}
+
+.diary-body {
+  font-family: var(--font-garamond), serif;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.9;
+  color: var(--parchment);
+  opacity: 0.82;
+}
+
+.diary-stamp {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--blush);
+  opacity: 0.65;
+}
+
+.diary-caption {
+  font-family: var(--font-garamond), serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  opacity: 0.35;
+}
+
+.diary-deco {
+  color: var(--blush);
+  opacity: 0.5;
+  font-family: var(--font-garamond), serif;
+}
+
+.diary-link {
+  color: var(--blush);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(201,160,187,0.4);
+  transition: text-decoration-color 0.3s;
+}
+
+.diary-link:hover {
+  text-decoration-color: rgba(201,160,187,0.9);
+}
+
+.diary-rule {
+  width: 100%;
+  height: 1px;
+  background: rgba(205,175,220,0.12);
+  margin: 0;
+}
+
+.diary-dingbat {
+  display: block;
+  text-align: center;
+  color: var(--blush);
+  opacity: 0.4;
+  letter-spacing: 0.8em;
+  font-size: 0.7rem;
+}
+
+.diary-blockquote {
+  font-family: var(--font-cormorant), serif;
+  font-style: italic;
+  font-size: clamp(18px, 2vw, 28px);
+  line-height: 1.55;
+  color: var(--parchment);
+  opacity: 0.65;
+  border-left: 1px solid rgba(201,160,187,0.3);
+  padding-left: 20px;
+}
+
+/* ── Film grain ── */
+.grain-overlay {
+  position: fixed;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.045;
+  animation: grain-shift 0.35s steps(1) infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes grain-shift {
+  0%,100% { transform: translate(0%,0%); }
+  10%  { transform: translate(-3%,-4%); }
+  20%  { transform: translate(-6%,3%); }
+  30%  { transform: translate(4%,-9%); }
+  40%  { transform: translate(-3%,9%); }
+  50%  { transform: translate(-6%,4%); }
+  60%  { transform: translate(6%,0%); }
+  70%  { transform: translate(0%,6%); }
+  80%  { transform: translate(2%,11%); }
+  90%  { transform: translate(-4%,4%); }
+}
+
+/* ── Custom cursor ── */
+.cursor-dot {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  background: var(--blush);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%,-50%);
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--yellow);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  opacity: 0.45;
+  mix-blend-mode: difference;
+  transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+}
+
+.cursor-ring.hovering {
+  width: 60px;
+  height: 60px;
+  opacity: 0.7;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: rgba(201,160,187,0.25); }
